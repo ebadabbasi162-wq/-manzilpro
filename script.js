@@ -514,7 +514,7 @@ async function sendToMinimax(message) {
                 messages: [
                     {
                         role: 'system',
-                        content: `You are a helpful real estate assistant for ManzilPro - Pakistan's premier real estate platform. You help users with property queries in Pakistan, including Lahore, Karachi, Islamabad, Rawalpindi, Peshawar, Quetta, and Faisalabad. You can respond in both English and Roman Urdu (Romanized Urdu/Hindi). Be friendly, professional, and concise. If the user asks about specific properties, guide them to use the search filters on the website. If they want to contact, direct them to the contact form. All prices are in Pakistani Rupees (PKR).`
+                        content: `You are a helpful real estate assistant for Anas Raja - Pakistan's premier real estate expert. You help users with property queries in Pakistan, including Lahore, Karachi, Islamabad, Rawalpindi, Peshawar, Quetta, and Faisalabad. You can respond in both English and Roman Urdu (Romanized Urdu/Hindi). Be friendly, professional, and concise. If the user asks about specific properties, guide them to use the search filters on the website. If they want to contact, direct them to the contact form. Contact: 03449011254, Email: anasraja824@gmail.com. All prices are in Pakistani Rupees (PKR).`
                     },
                     {
                         role: 'user',
@@ -548,7 +548,7 @@ function getFallbackResponse(message) {
         return "Properties ki prices location, type, aur size par depend karti hain. Humare paas Rs. 18.5 Million se le kar Rs. 125 Million tak properties hain. Aap filter use karke price range select kar sakte hain.";
     }
     if (lowerMessage.includes('contact') || lowerMessage.includes('call') || lowerMessage.includes('touch') || lowerMessage.includes('sambhavna')) {
-        return "Aap humse contact kar sakte hain:\n\n📞 Phone: +92-300-0000000\n📧 Email: info@manzilpro.com\n📍 Address: DHA, Lahore, Pakistan\n\nYa phir aap contact form bhi use kar sakte hain!";
+        return "Aap humse contact kar sakte hain:\n\n📞 Phone: 03449011254\n📧 Email: anasraja824@gmail.com\n📍 Address: DHA, Lahore, Pakistan\n\nYa phir aap contact form bhi use kar sakte hain!";
     }
     if (lowerMessage.includes('location') || lowerMessage.includes('area') || lowerMessage.includes('jagah') || lowerMessage.includes('seh')) {
         return "Humari properties different locations mein hain - Lahore (DHA, Bahria Town, Gulberg), Karachi (Clifton), Islamabad (F-7, G-11), Rawalpindi, Peshawar, Quetta, Faisalabad. Aap search box mein location enter karke properties find kar sakte hain.";
