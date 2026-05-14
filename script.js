@@ -179,6 +179,14 @@ function createPropertyCard(property) {
                     <span class="property-badge ${listingClass}">${listingBadge}</span>
                     ${property.featured ? '<span class="property-badge featured">Featured</span>' : ''}
                 </div>
+                <button class="tour-btn" onclick="openVirtualTour('${property.title}')" title="360° Virtual Tour">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10"/>
+                        <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+                        <path d="M2 12h20"/>
+                    </svg>
+                    <span>360° Tour</span>
+                </button>
             </div>
             <div class="property-info">
                 <div class="property-price">${price}</div>
@@ -383,6 +391,67 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
 });
 
 renderProperties(properties);
+
+function calculateMortgage() {
+    const propertyPrice = parseFloat(document.getElementById('propertyPrice').value);
+    const downPayment = parseFloat(document.getElementById('downPayment').value);
+    const annualRate = parseFloat(document.getElementById('interestRate').value);
+    const years = parseInt(document.getElementById('loanTerm').value);
+
+    if (isNaN(propertyPrice) || isNaN(downPayment) || isNaN(annualRate) || isNaN(years)) {
+        showToast('Please fill in all fields correctly', true);
+        return;
+    }
+
+    if (downPayment >= propertyPrice) {
+        showToast('Down payment cannot exceed property price', true);
+        return;
+    }
+
+    const principal = propertyPrice - downPayment;
+    const monthlyRate = annualRate / 100 / 12;
+    const totalPayments = years * 12;
+
+    let monthlyPayment;
+    if (monthlyRate === 0) {
+        monthlyPayment = principal / totalPayments;
+    } else {
+        monthlyPayment = principal * (monthlyRate * Math.pow(1 + monthlyRate, totalPayments)) / (Math.pow(1 + monthlyRate, totalPayments) - 1);
+    }
+
+    const totalPayment = monthlyPayment * totalPayments;
+    const totalInterest = totalPayment - principal;
+
+    document.getElementById('monthlyPayment').textContent = 'Rs. ' + Math.round(monthlyPayment).toLocaleString();
+    document.getElementById('loanAmount').textContent = 'Rs. ' + principal.toLocaleString();
+    document.getElementById('totalInterest').textContent = 'Rs. ' + Math.round(totalInterest).toLocaleString();
+    document.getElementById('totalPayment').textContent = 'Rs. ' + Math.round(totalPayment).toLocaleString();
+}
+
+function openVirtualTour(propertyTitle) {
+    const modal = document.getElementById('virtualTourModal');
+    document.getElementById('tourPropertyTitle').textContent = propertyTitle;
+    modal.classList.add('active');
+    document.body.style.overflow = 'hidden';
+}
+
+function closeVirtualTour() {
+    const modal = document.getElementById('virtualTourModal');
+    modal.classList.remove('active');
+    document.body.style.overflow = '';
+}
+
+function scheduleVisit() {
+    closeVirtualTour();
+    document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
+    showToast('Please fill out the contact form to schedule a visit');
+}
+
+document.getElementById('virtualTourModal').addEventListener('click', function(e) {
+    if (e.target === this) {
+        closeVirtualTour();
+    }
+});
 
 const chatbotToggle = document.getElementById('chatbotToggle');
 const chatbotContainer = document.getElementById('chatbotContainer');
